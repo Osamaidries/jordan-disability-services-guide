@@ -1,0 +1,30 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & local configuration (NEVER commit real tokens)
+.env
+.env.local
+*.key
+*.pem
+secrets.toml
+.streamlit/secrets.toml
+
+# Generated vector index & model caches (rebuilt locally via scripts/build_index.py)
+data/index/
+models/
+.cache/
+*.bin
+*.safetensors
+
+# Notebook checkpoints & OS/IDE files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

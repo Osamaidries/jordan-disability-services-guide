@@ -1,0 +1,35 @@
+# Core LangChain & RAG stack (aligned with course notebooks)
+langchain>=0.3.0,<1.0.0
+langchain-core>=0.3.0,<1.0.0
+langchain-community>=0.3.0,<1.0.0
+langchain-huggingface>=0.1.0,<1.0.0
+langchain-text-splitters>=0.3.0,<1.0.0
+
+# Embeddings, Vector Store & Document Loading
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+pypdf>=4.2.0
+
+# Structured Output & Configuration
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+
+# LLM Inference (Transformers + optional 4-bit Quantization)
+transformers>=4.46.0
+accelerate>=0.34.0
+torch>=2.3.0
+# Optional for GPU 4-bit quantization (install on CUDA machines / Kaggle GPU):
+# bitsandbytes>=0.44.0
+
+# API Backend & Bilingual Web UI
+fastapi>=0.115.0
+uvicorn>=0.30.0
+streamlit>=1.39.0
+requests>=2.32.0
+
+# Optional for Kaggle remote demo tunnel (only needed on Kaggle):
+# pyngrok>=7.2.0
+
+# Testing
+pytest>=8.3.0
+httpx>=0.27.0

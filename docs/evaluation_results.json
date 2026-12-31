@@ -1,0 +1,427 @@
+{
+  "timestamp_utc": "2026-12-30T22:06:32Z",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "min_relevance_threshold": 0.34,
+  "retrieval_metrics": {
+    "in_scope_questions": 12,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "out_of_scope_questions": 2,
+    "out_of_scope_abstention_accuracy": 1.0
+  },
+  "retrieval_details": [
+    {
+      "id": "Q01",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "disability_id_card",
+      "top_similarity": 0.7533,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "disability_id_card",
+        "disability_id_card",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "HCD-2025-INSTRUCTIONS",
+        "HCD-2025-INSTRUCTIONS",
+        "HCD-IDCARD-LIVE-2026"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q02",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "disability_id_card",
+      "top_similarity": 0.756,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "disability_id_card",
+        "disability_id_card",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "HCD-2025-INSTRUCTIONS",
+        "HCD-2025-INSTRUCTIONS",
+        "HCD-2025-CLASSIFICATION"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q03",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "civil_health_insurance",
+      "top_similarity": 0.7624,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "civil_health_insurance",
+        "civil_health_insurance",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "MOH-HEALTH-INSURANCE-2023",
+        "MOH-HEALTH-INSURANCE-2023",
+        "HCD-2025-INSTRUCTIONS"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q04",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "civil_health_insurance",
+      "top_similarity": 0.6779,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "civil_health_insurance",
+        "civil_health_insurance",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "MOH-HEALTH-INSURANCE-2023",
+        "MOH-HEALTH-INSURANCE-2023",
+        "HCD-IDCARD-LIVE-2026"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q05",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "vehicle_customs_exemption",
+      "top_similarity": 0.7578,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption"
+      ],
+      "top3_doc_ids": [
+        "HCD-BYLAW-50-2020-VEHICLES",
+        "HCD-BYLAW-50-2020-VEHICLES",
+        "CUSTOMS-VEHICLE-CARD-2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q06",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "vehicle_customs_exemption",
+      "top_similarity": 0.6704,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "HCD-BYLAW-50-2020-VEHICLES",
+        "HCD-BYLAW-50-2020-VEHICLES",
+        "HCD-2025-INSTRUCTIONS"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q07",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "domestic_worker_exemption",
+      "top_similarity": 0.6614,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "domestic_worker_exemption",
+        "domestic_worker_exemption",
+        "vehicle_customs_exemption"
+      ],
+      "top3_doc_ids": [
+        "HCD-DOMESTIC-WORKER-2026",
+        "HCD-DOMESTIC-WORKER-2026",
+        "CUSTOMS-VEHICLE-CARD-2023"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q08",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "domestic_worker_exemption",
+      "top_similarity": 0.6664,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "domestic_worker_exemption",
+        "domestic_worker_exemption",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "HCD-DOMESTIC-WORKER-2026",
+        "HCD-DOMESTIC-WORKER-2026",
+        "HCD-2025-INSTRUCTIONS"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q09",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "workplace_complaints_and_employment",
+      "top_similarity": 0.7249,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "workplace_complaints_and_employment",
+        "workplace_complaints_and_employment",
+        "workplace_complaints_and_employment"
+      ],
+      "top3_doc_ids": [
+        "HCD-EOC-COMPLAINTS",
+        "HCD-EOC-COMPLAINTS",
+        "HCD-EMPLOYMENT-BYLAW-35-2021"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q10",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "workplace_complaints_and_employment",
+      "top_similarity": 0.6452,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "workplace_complaints_and_employment",
+        "workplace_complaints_and_employment",
+        "disability_id_card"
+      ],
+      "top3_doc_ids": [
+        "HCD-EOC-COMPLAINTS",
+        "HCD-EOC-COMPLAINTS",
+        "HCD-IDCARD-LIVE-2026"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q11",
+      "lang": "en",
+      "in_scope": true,
+      "expected_service": "vocational_rehabilitation",
+      "top_similarity": 0.5842,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "vocational_rehabilitation",
+        "vocational_rehabilitation",
+        "workplace_complaints_and_employment"
+      ],
+      "top3_doc_ids": [
+        "MOL-BULLETIN-2023",
+        "MOL-BULLETIN-2023",
+        "HCD-EMPLOYMENT-BYLAW-35-2021"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q12",
+      "lang": "ar",
+      "in_scope": true,
+      "expected_service": "vocational_rehabilitation",
+      "top_similarity": 0.4714,
+      "passed_relevance_gate": true,
+      "top3_services": [
+        "vocational_rehabilitation",
+        "vocational_rehabilitation",
+        "workplace_complaints_and_employment"
+      ],
+      "top3_doc_ids": [
+        "MOL-BULLETIN-2023",
+        "MOL-BULLETIN-2023",
+        "HCD-EMPLOYMENT-BYLAW-35-2021"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "Q13",
+      "lang": "en",
+      "in_scope": false,
+      "expected_service": null,
+      "top_similarity": 0.4953,
+      "passed_relevance_gate": false,
+      "top3_services": [
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption"
+      ],
+      "top3_doc_ids": [
+        "CUSTOMS-VEHICLE-CARD-2023",
+        "CUSTOMS-VEHICLE-CARD-2023",
+        "HCD-BYLAW-50-2020-VEHICLES"
+      ],
+      "hit_at_1": null,
+      "hit_at_3": null,
+      "hit_at_5": null
+    },
+    {
+      "id": "Q14",
+      "lang": "ar",
+      "in_scope": false,
+      "expected_service": null,
+      "top_similarity": 0.6839,
+      "passed_relevance_gate": false,
+      "top3_services": [
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption",
+        "vehicle_customs_exemption"
+      ],
+      "top3_doc_ids": [
+        "HCD-BYLAW-50-2020-VEHICLES",
+        "CUSTOMS-VEHICLE-CARD-2023",
+        "CUSTOMS-VEHICLE-CARD-2023"
+      ],
+      "hit_at_1": null,
+      "hit_at_3": null,
+      "hit_at_5": null
+    }
+  ],
+  "llm_smoke_test": {
+    "model": "Qwen/Qwen2.5-3B-Instruct (4-bit BnB)",
+    "questions_tested": 6,
+    "strict_pydantic_parse_rate": 1.0,
+    "avg_latency_sec": 44.36,
+    "samples": [
+      {
+        "id": "Q01",
+        "lang": "en",
+        "in_scope": true,
+        "latency_sec": 51.79,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": true,
+        "matched_services": [
+          "Disability Identification Card"
+        ],
+        "summary_answer": "To apply for the Disability Identification Card in Jordan, you need to follow the 2025 Instructions issued by the Higher Council for the Rights of Persons with Disabilities (HCD). You must provide an initial medical report signed by a specialist physician, and the card will replace any necessary medical reports for services and exemptions. Applications can be made through the HCD Official Disability Identification Card Portal.",
+        "steps_count": 3,
+        "documents_count": 3,
+        "conflict_notices_count": 1,
+        "citations": [
+          "HCD-2025-INSTRUCTIONS",
+          "HCD-IDCARD-LIVE-2026"
+        ]
+      },
+      {
+        "id": "Q04",
+        "lang": "ar",
+        "in_scope": true,
+        "latency_sec": 57.47,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": true,
+        "matched_services": [
+          "Civil Health Insurance for Persons with Disabilities"
+        ],
+        "summary_answer": "الرسوم لبطاقة التأمين الصحي المدني للأشخاص ذوي الإعاقة هي 1 دينار أردني ل issuance أو renewal، و3 دنانير أردنية لreplacement. أما قواعد الأجور والتحويل فتختلف بناءً على نوع المستشفى أو المركز الصحي.",
+        "steps_count": 1,
+        "documents_count": 2,
+        "conflict_notices_count": 1,
+        "citations": [
+          "MOH-HEALTH-INSURANCE-2023",
+          "HCD-IDCARD-LIVE-2026"
+        ]
+      },
+      {
+        "id": "Q05",
+        "lang": "en",
+        "in_scope": true,
+        "latency_sec": 45.8,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": true,
+        "matched_services": [
+          "Vehicle Customs Exemption"
+        ],
+        "summary_answer": "For a disability vehicle customs exemption in Jordan, you need to apply through the Jordan Customs Service Card QPS-120-03-01. The engine size limit is up to 2,700 cc for dual-purpose transport vehicles, and up to 2,000 cc for other vehicles. The maximum total customs duties and taxes exempted is 12,000 JOD. Fully equipped vehicles for severe physical disability can be exempted from both engine and value caps. The applicant must ensure their vehicle does not exceed these limits.",
+        "steps_count": 3,
+        "documents_count": 4,
+        "conflict_notices_count": 1,
+        "citations": [
+          "HCD-BYLAW-50-2020-VEHICLES",
+          "CUSTOMS-VEHICLE-CARD-2023"
+        ]
+      },
+      {
+        "id": "Q08",
+        "lang": "ar",
+        "in_scope": true,
+        "latency_sec": 60.44,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": true,
+        "matched_services": [
+          "Vehicle Customs Exemption",
+          "Domestic Worker Recruitment Exemption"
+        ],
+        "summary_answer": "نعم، يمكن الحصول على إعفاء استقدام عاملة منزل بموجب تقرير طبي حديث دون انتظار البطاقة التعريفية. يجب تقديم تقرير طبي حديث صادر خلال عام 2026 من قبل طبيب حكومي، مدني، أو جامعة، وتقديمه إلى مديرية التنمية الاجتماعية المختصة.",
+        "steps_count": 3,
+        "documents_count": 5,
+        "conflict_notices_count": 2,
+        "citations": [
+          "HCD-DOMESTIC-WORKER-2026",
+          "MOL-BULLETIN-2023"
+        ]
+      },
+      {
+        "id": "Q10",
+        "lang": "ar",
+        "in_scope": true,
+        "latency_sec": 50.63,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": true,
+        "matched_services": [
+          "HCD Equal Opportunities Committee & Work-Related Discrimination Complaints"
+        ],
+        "summary_answer": "للشكاوى تمييز العمل يمكنك تقديمها عبر الإنترنت على الموقع الرسمي للمجلس، أو عبر الخط الساخن، أو خطياً في مكتب خدمة الجمهور أو مكاتب الارتباط. الشكوى لن يتم قبولها إذا كانت منظورة أمام القضاء، أو سبق تقديمها للجنة وتم الفصل فيها، أو خارجة عن اختصاص اللجنة.",
+        "steps_count": 3,
+        "documents_count": 2,
+        "conflict_notices_count": 1,
+        "citations": [
+          "HCD-EOC-COMPLAINTS",
+          "HCD-2025-INSTRUCTIONS"
+        ]
+      },
+      {
+        "id": "Q13",
+        "lang": "en",
+        "in_scope": false,
+        "latency_sec": 0.01,
+        "generation_mode": "huggingface_local",
+        "answered_from_sources": false,
+        "matched_services": [],
+        "summary_answer": "The curated official sources in this guide do not cover this question. This project currently covers 6 related disability public services in Jordan (Disability Identification Card, Civil Health Insurance, Vehicle Customs Exemption, Domestic Worker Recruitment Exemption, Equal Opportunities Workplace Complaints & Employment Rights, and the Russeifa VTC Vocational Center) and does not cover Jordan's entire National Service Register.",
+        "steps_count": 0,
+        "documents_count": 0,
+        "conflict_notices_count": 0,
+        "citations": []
+      }
+    ]
+  }
+}
