@@ -1,12 +1,9 @@
-"""Multilingual FAISS RAG pipeline aligned with the supplied course notebooks.
+"""Multilingual FAISS RAG pipeline for Jordan disability public services.
 
-Builds on `Lecture_3_RAG.ipynb` and `update-rag.ipynb` (PyPDFLoader, LangChain
-text splitters, HuggingFaceEmbeddings, FAISS) with two documented upgrades for
-Jordan's bilingual Arabic/English public-services domain:
-1. Multilingual Sentence-Transformers embeddings (`paraphrase-multilingual-MiniLM-L12-v2`)
-   instead of English-only `all-MiniLM-L6-v2`.
-2. `RecursiveCharacterTextSplitter` + normalized cosine relevance gating to
-   preserve Arabic/English legal articles and abstain reliably on out-of-scope queries.
+Uses `RecursiveCharacterTextSplitter`, multilingual Sentence-Transformers
+embeddings (`paraphrase-multilingual-MiniLM-L12-v2`), `FAISS` with normalized
+cosine similarity scoring, and optional `PyPDFLoader` ingestion to support
+Arabic and English official guidance.
 """
 
 from __future__ import annotations
@@ -64,7 +61,7 @@ def load_curated_documents(settings: Settings | None = None) -> list[Document]:
 
 
 def load_clean_pdf_document(pdf_path: Path, metadata: dict[str, Any]) -> list[Document]:
-    """Optional PyPDFLoader helper (from update-rag.ipynb) for clean Unicode PDFs.
+    """Optional PyPDFLoader helper for clean Unicode PDF documents.
 
     Note: Legacy-encoded Arabic Gazette PDFs (such as the 2023 Civil Health Insurance
     PDF) should be visually verified before ingestion so garbled glyphs do not degrade

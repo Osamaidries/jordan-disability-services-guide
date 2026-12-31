@@ -1,10 +1,10 @@
-"""LLM backends aligned with the supplied course notebooks.
+"""LLM inference backends for the Jordan Disability Public Services Guide.
 
 Supports:
-1. `CourseHuggingFaceLLM` (LangChain `LLM` subclass following `Update_Chaining.ipynb`
-   + optional 4-bit `BitsAndBytesConfig` from `Quantization.ipynb`).
+1. `LocalHuggingFaceLLM` (LangChain `LLM` wrapper around HuggingFace Transformers
+   with optional 4-bit NF4 `BitsAndBytesConfig` quantization).
 2. `OpenAICompatibleLLM` for optional local/remote OpenAI-compatible servers.
-3. `synthesize_extractive_answer` — honest zero-GPU fallback that structures
+3. `synthesize_extractive_answer` — transparent zero-GPU fallback that structures
    verified retrieved passages without inventing LLM claims.
 """
 
@@ -21,7 +21,7 @@ from src.config import Settings, get_settings
 from src.schemas import LLMServiceAnswer
 
 
-class CourseHuggingFaceLLM(LLM):
+class LocalHuggingFaceLLM(LLM):
     """LangChain LLM wrapper around HuggingFace Transformers with optional 4-bit quantization."""
 
     model_id: str
@@ -35,7 +35,7 @@ class CourseHuggingFaceLLM(LLM):
 
     @property
     def _llm_type(self) -> str:
-        return "course_huggingface_causal_lm"
+        return "local_huggingface_causal_lm"
 
     def load(self) -> None:
         if self._model is not None and self._tokenizer is not None:
@@ -323,7 +323,7 @@ def create_llm_backend(settings: Settings | None = None) -> tuple[LLM | None, st
     mode = cfg.llm_backend.lower()
 
     if mode == "huggingface_local":
-        llm = CourseHuggingFaceLLM(
+        llm = LocalHuggingFaceLLM(
             model_id=cfg.hf_model_id,
             use_4bit=cfg.hf_use_4bit,
             max_new_tokens=cfg.hf_max_new_tokens,

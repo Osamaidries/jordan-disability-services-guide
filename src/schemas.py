@@ -1,7 +1,6 @@
 """Pydantic v2 structured output schemas & LangChain PydanticOutputParser helpers.
 
-Upgrades the course-taught `StructuredOutputParser` / `ResponseSchema` pattern
-to `PydanticOutputParser`, adding type enforcement, nested models, field
+Provides strict type enforcement, nested citation and conflict models, field
 constraints, and resilient JSON extraction for open-weights LLMs.
 """
 
@@ -129,9 +128,8 @@ def build_pydantic_parser() -> PydanticOutputParser[LLMServiceAnswer]:
 def extract_json_payload(raw_text: str) -> str:
     """Extract the most likely JSON object from raw LLM output.
 
-    Improves on the regex `extract_json_block` helper from the supplied
-    Update_OutputParser and langchaincvparser notebooks by handling fenced blocks,
-    unfenced JSON, and trailing prose safely.
+    Handles fenced ```json blocks, unfenced JSON via balanced-brace scanning,
+    and trailing prose safely.
     """
     text = raw_text.strip()
 

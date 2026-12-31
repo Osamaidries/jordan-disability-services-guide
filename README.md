@@ -24,21 +24,23 @@
 # ✨ Features
 
 * **Bilingual (Arabic & English) Evidence-Grounded RAG:** Uses `HuggingFaceEmbeddings` (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`) and `FAISS` with normalized cosine similarity over 121 curated official chunks (`12` verified `.gov.jo` sources) to answer questions in the user's language.
-* **Strict Structured Output with LangChain `PydanticOutputParser`:** Upgrades the course's `StructuredOutputParser` to Pydantic v2 (`LLMServiceAnswer` & `ServiceGuideResponse`), returning structured fields for direct answer, eligibility overview, ordered steps, required documents, application locations/hotlines, fees/timeline, caveats, official agency referral, and manifest-verified citations (preventing fabricated `.gov.jo` URLs).
+* **Strict Structured Output with LangChain `PydanticOutputParser`:** Enforces Pydantic v2 schemas (`LLMServiceAnswer` & `ServiceGuideResponse`) with strict type validation, returning structured fields for direct answer, eligibility overview, ordered steps, required documents, application locations/hotlines, fees/timeline, caveats, official agency referral, and manifest-verified citations (preventing fabricated `.gov.jo` URLs).
 * **Distinctive Value-Add — Deterministic Source-Conflict & Freshness Detector (`src/conflict_checker.py`):** Automatically detects when retrieved official sources contain real-world updates or discrepancies — such as the **2025 ID Card Instructions repealing 2022 Instructions & omitting the 2/3/5 JOD fee article**, **IFH evaluation centers/hotlines superseding older 2023 addresses/phones**, and the **2026 Cabinet decision accepting recent medical reports for domestic worker exemptions without waiting for the ID card** — and surfaces prominent alert banners with source IDs.
 * **Privacy & Sensitive-Domain Guardrails (`src/safety.py`):** Automatically detects and redacts accidental 10-digit Jordanian National IDs, personal phone numbers (while preserving public hotlines like `0792299911`), and emails before retrieval or LLM inference, displays a persistent information-only disclaimer, and refuses personal eligibility decisions.
 * **Honest Out-of-Scope Abstention:** Dual relevance gating prevents hallucinating answers for uncovered Jordan e-government queries (e.g., passport renewal, traffic fines, driver's licenses) and directs users to [Sanad](https://www.sanad.gov.jo) (`065008080`) or [HCD](https://hcd.gov.jo).
-* **Accessible Bilingual Streamlit UI + Secure FastAPI Backend + Kaggle GPU Notebook:** Includes one-click English LTR / Arabic RTL switching, WCAG high-contrast cards, zero-hardcoded-secret Bearer token verification (`hmac.compare_digest`), optional 4-bit BitsAndBytes quantization (`Quantization.ipynb`), and a transparent zero-GPU `extractive_demo` mode for instant CPU verification.
+* **Accessible Bilingual Streamlit UI + Secure FastAPI Backend + Kaggle GPU Notebook:** Includes one-click English LTR / Arabic RTL switching, WCAG high-contrast cards, zero-hardcoded-secret Bearer token verification (`hmac.compare_digest`), optional 4-bit BitsAndBytes quantization, and a transparent zero-GPU `extractive_demo` mode for instant CPU verification.
 
 ---
 
 # 🛠️ Technologies Used
 
-| **LLM & Quantization** | HuggingFace `transformers`, `torch` (CUDA), `accelerate`, `bitsandbytes` (4-bit NF4 `BitsAndBytesConfig`), `Qwen/Qwen2.5-3B-Instruct` (verified on local RTX 3060 6 GB) / `Qwen/Qwen2.5-7B-Instruct` or `mistralai/Mistral-Nemo-Instruct-2407` (Kaggle T4 16 GB) | Directly follows `Quantization.ipynb` and `Update_Chaining.ipynb` (`CustomHFLLM(LLM)` -> `CourseHuggingFaceLLM`). Fine-tuning (`FineTuning_NewKnowledge.ipynb`) was intentionally avoided because evolving government rules are safer to update via RAG + citations than baked into weights. |
-| **RAG & Embeddings** | `langchain`, `langchain-core`, `langchain-community`, `langchain-huggingface`, `langchain-text-splitters`, `faiss-cpu`, `sentence-transformers` (`paraphrase-multilingual-MiniLM-L12-v2`), `pypdf` | Directly builds on `Lecture_3_RAG.ipynb` and `update-rag.ipynb`, upgrading English-only `all-MiniLM-L6-v2` to multilingual MiniLM for Arabic + English retrieval. |
-| **Structured Output** | LangChain `PromptTemplate` + `PydanticOutputParser` + Pydantic v2 (`BaseModel`) | Investigates and implements `PydanticOutputParser` as an advanced type-safe evolution of `StructuredOutputParser` from `Update_OutputParser (1).ipynb`. |
-| **Backend & UI** | `fastapi`, `uvicorn`, `streamlit`, `python-dotenv`, `requests`, optional `pyngrok` (Kaggle only) | Adapts `NGROK_Kaggle.ipynb` while replacing hardcoded tokens (`secret123`) with environment/Kaggle Secrets + constant-time Bearer token auth. |
-| **Testing & Verification** | `pytest`, `httpx`, custom live URL checker (`scripts/verify_sources.py`), bilingual evaluation runner (`scripts/run_evaluation.py`) | Verifies retrieval Recall@1/3/5, out-of-scope abstention, PII redaction, API auth, and live GPU `PydanticOutputParser` compliance. |
+| Layer | Technologies | Architectural Role |
+|---|---|---|
+| **LLM & Quantization** | HuggingFace `transformers`, `torch` (CUDA), `accelerate`, `bitsandbytes` (4-bit NF4 `BitsAndBytesConfig`), `Qwen/Qwen2.5-3B-Instruct` (local 6 GB GPU) / `Qwen/Qwen2.5-7B-Instruct` or `mistralai/Mistral-Nemo-Instruct-2407` (Kaggle T4 16 GB) | Custom LangChain `LLM` wrapper (`LocalHuggingFaceLLM`) with 4-bit NF4 quantization. RAG is used instead of fine-tuning so evolving government rules stay traceable to official citations and easy to update without retraining. |
+| **RAG & Embeddings** | `langchain`, `langchain-core`, `langchain-community`, `langchain-huggingface`, `langchain-text-splitters`, `faiss-cpu`, `sentence-transformers` (`paraphrase-multilingual-MiniLM-L12-v2`), `pypdf` | Multilingual Arabic + English semantic retrieval over 121 curated chunks with normalized cosine similarity gating and `RecursiveCharacterTextSplitter`. |
+| **Structured Output** | LangChain `PromptTemplate` + `PydanticOutputParser` + Pydantic v2 (`BaseModel`) | Strict JSON schema enforcement, nested citation & conflict models, resilient JSON recovery, and manifest-bound URL verification. |
+| **Backend & UI** | `fastapi`, `uvicorn`, `streamlit`, `python-dotenv`, `requests`, optional `pyngrok` (Kaggle only) | Bilingual Arabic RTL / English LTR Streamlit interface and FastAPI service secured with environment/Kaggle Secrets and constant-time Bearer token auth. |
+| **Testing & Verification** | `pytest`, `httpx`, live URL checker (`scripts/verify_sources.py`), bilingual evaluation runner (`scripts/run_evaluation.py`) | Verifies retrieval Recall@1/3/5, out-of-scope abstention, PII redaction, API auth, and live GPU `PydanticOutputParser` compliance. |
 
 ---
 
@@ -74,7 +76,7 @@ Copy-Item .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Edit `.env` locally to set `LLM_BACKEND` (`huggingface_local` or `extractive_demo`) and paste your generated `API_AUTH_TOKEN`. **Never commit `.env` or place any Ngrok/HF tokens in source files or notebooks.** If you previously used an Ngrok token in an earlier Kaggle notebook cell, revoke it in your Ngrok dashboard and generate a fresh one stored exclusively in **Kaggle Secrets**.
+Edit `.env` locally to set `LLM_BACKEND` (`huggingface_local` or `extractive_demo`) and paste your generated `API_AUTH_TOKEN`. **Never commit `.env` or place any Ngrok, API, or HuggingFace tokens in source files or notebooks.** Store Kaggle credentials exclusively in **Kaggle Secrets**.
 
 ### 3. Build the FAISS Vector Index & Verify Official Sources
 

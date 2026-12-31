@@ -1,9 +1,8 @@
 """FastAPI backend serving the Jordan Disability Public Services RAG Guide.
 
-Upgrades the course `NGROK_Kaggle.ipynb` FastAPI pattern by replacing hardcoded
-demo credentials (`secret123`) with environment-variable Bearer token checks
-using constant-time comparison (`hmac.compare_digest`) and returning Pydantic-
-validated `ServiceGuideResponse` payloads.
+Uses environment-variable Bearer token authentication with constant-time
+comparison (`hmac.compare_digest`), rejects weak placeholder tokens, and returns
+Pydantic-validated `ServiceGuideResponse` payloads.
 """
 
 from __future__ import annotations

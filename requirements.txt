@@ -1,4 +1,4 @@
-# Core LangChain & RAG stack (aligned with course notebooks)
+# Core LangChain & RAG stack
 langchain>=0.3.0,<1.0.0
 langchain-core>=0.3.0,<1.0.0
 langchain-community>=0.3.0,<1.0.0
